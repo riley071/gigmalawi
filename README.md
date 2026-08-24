@@ -1,135 +1,181 @@
-<h1 align="center">
-  👋 Hi, I'm Emmanuel Matewere
-</h1>
+# 🇲🇼 GigMalawi – Freelance Marketplace Platform
 
-<p align="center">
-💻 Full-Stack Web Developer | UI/UX Enthusiast | Product Builder  
-📍 Blantyre, Malawi  
-</p>
+GigMalawi is a full-stack freelance marketplace built to connect clients and freelancers in Malawi. It supports job posting, proposal management, contracts, secure messaging, and a freelancer verification system to build trust between clients and freelancers on the platform.
 
 ---
 
-## 👨‍💻 About Me
+## 🚀 Features
 
-I am a full-stack web developer focused on building practical, scalable, and user-centered digital systems and products.
-
-I enjoy turning ideas into real-world applications that solve problems in business, communication, and digital services.
-
-- 🎓 Bachelor’s Degree in Computing Information Systems  
-- ⚡ Skilled in PHP, MySQL, JavaScript & React.js  
-- 🚀 Experience building both systems and production web platforms  
-- 🔍 Interested in fintech, e-commerce, and scalable web applications  
-- 🎯 Passionate about solving real problems through technology  
-
----
-
-## 🧠 What I Do
-
-- Full-Stack Web Development  
-- Backend Systems (PHP / MySQL)  
-- UI/UX Implementation  
-- Database Design & Optimization  
-- Digital Product Development  
+- User authentication with JWT
+- Role-based access (Client, Freelancer, Admin)
+- Job posting and browsing with search/filtering
+- Proposal submission and review
+- Automatic contract creation on proposal acceptance
+- Messaging between clients and freelancers
+- Freelancer profile management (skills, portfolio, hourly rate)
+- Freelancer verification workflow (CV, ID, portfolio review)
+- Admin dashboard for user, job, and verification management
 
 ---
 
-## 🚀 Featured Projects
+## 🛠️ Tech Stack
 
-### 🛍️ Thread MW (threadmw.com)
-An e-commerce platform built for a clothing brand to move beyond WhatsApp-based selling into a structured online shopping experience.
+**Frontend**
 
-**Tech Stack:** PHP, MySQL, JavaScript  
-**Focus:**
-- Product catalog system  
-- Improved customer browsing experience  
-- Structured online ordering flow  
-- Designed to replace unstructured social selling methods  
+- Next.js (React)
+- Tailwind CSS
 
----
+**Backend**
 
-### 🎧 NsimaBeats (nsimabeats.com)
-A digital music platform designed for music distribution, discovery, and artist engagement.
+- Node.js
+- Express.js
+- JWT Authentication
 
-**Tech Stack:** React.js, JavaScript, API Integration  
-**Contributions:**
-- UI/UX improvements  
-- Component development  
-- Unit testing support  
-- Payment integration learning (OneKhusa, PayChangu ecosystem exposure)  
+**Database**
+
+- PostgreSQL (Supabase)
+- Prisma ORM
 
 ---
 
-### 🔹 Gym Management System
-A full-stack system for managing gym operations including memberships, attendance, and billing.
+## 📂 Project Structure
 
-**Tech Stack:** PHP, MySQL, JavaScript  
-**Features:**
-- QR-based attendance tracking  
-- Membership management  
-- Automated billing system  
-- Admin dashboard  
+```
+gigmalawi/
+├── client/   → Next.js frontend
+└── server/   → Express backend
+```
 
 ---
 
-### 🔹 Help Desk Management System
-A ticketing system for managing IT support and customer service workflows.
+## ⚙️ Setup Instructions
 
-**Tech Stack:** PHP, MySQL  
-**Features:**
-- Ticket creation and tracking  
-- Role-based access control  
-- Notifications system  
-- Support analytics  
+### 1. Clone the repository
 
----
+```bash
+git clone https://github.com/yourusername/gigmalawi.git
+cd gigmalawi
+```
 
-### 🔹 Sales & Inventory System
-A retail management system for tracking inventory and sales performance.
+### 2. Backend setup
 
-**Tech Stack:** PHP, MySQL  
-**Features:**
-- Product inventory tracking  
-- Sales reporting  
-- Barcode-based management  
-- Multi-user roles  
+```bash
+cd server
+npm install
+```
 
----
+Create a `.env` file in `server/`:
 
-### 🔹 Social Media Campaign System
-A digital marketing platform for managing and tracking campaign performance.
+```
+PORT=5000
+DATABASE_URL=your_postgres_url
+JWT_SECRET=your_secret
+```
 
-**Tech Stack:** PHP, JavaScript, MySQL  
-**Features:**
-- Campaign scheduling  
-- Engagement tracking  
-- Performance analytics  
-- Reporting dashboard  
+Push the schema and start the server:
 
----
+```bash
+npx prisma db push
+npm run dev
+```
 
-## 📊 GitHub Stats
+### 3. Frontend setup
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=riley071&show_icons=true&theme=radical" />
-</p>
+```bash
+cd client
+npm install
+npm run dev
+```
 
 ---
 
-## 🚀 Current Focus
+## 🔑 User Roles
 
-- Advancing React.js and modern frontend architecture  
-- Building scalable full-stack applications  
-- Improving system design and product thinking  
-- Expanding into fintech and e-commerce solutions  
-
----
-
-## 📫 Contact Me
-
-📧 Email: emzomatewere@gmail.com  
-📱 WhatsApp: +265 994 167 753  
-💼 LinkedIn: Emmanuel Matewere  
+| Role           | Capabilities                                                                          |
+| -------------- | ------------------------------------------------------------------------------------- |
+| **Client**     | Post jobs, review proposals, hire freelancers, manage contracts                       |
+| **Freelancer** | Build a profile, browse jobs, submit proposals, track contracts, request verification |
+| **Admin**      | Manage users, review verification requests, moderate the platform                     |
 
 ---
 
-⭐ Always open to collaboration and building impactful digital products.
+## 🔐 Authentication
+
+All protected routes require a bearer token:
+
+```
+Authorization: Bearer <token>
+```
+
+---
+
+## 📡 API Overview
+
+Base URL: `http://localhost:5000/api`
+
+**Auth**
+
+- `POST /auth/register`
+- `POST /auth/login`
+
+**Users**
+
+- `GET /users/profile`
+
+**Jobs**
+
+- `GET /jobs`
+- `POST /jobs`
+- `GET /jobs/my-jobs`
+
+**Proposals**
+
+- `POST /proposals`
+- `GET /proposals`
+
+**Contracts**
+
+- `GET /contracts`
+
+**Freelancer Profile**
+
+- `GET /freelancer-profile/me`
+- `PUT /freelancer-profile/me`
+- `POST /freelancer-profile/me/submit-verification`
+
+**Admin**
+
+- `GET /admin/users`
+- `PUT /admin/users/:id/status`
+- `GET /admin/verifications/pending`
+- `PUT /admin/verifications/:id/approve`
+
+---
+
+## 🗄️ Core Data Model
+
+- **User** — id, fullName, email, passwordHash, role, status
+- **FreelancerProfile** — bio, skills, hourlyRate, verificationStatus
+- **Job** — title, description, budget, category, status
+- **Proposal** — jobId, freelancerId, bidAmount, status
+- **Contract** — clientId, freelancerId, amount, status
+
+---
+
+## 🛡️ Security
+
+- JWT-based authentication
+- Password hashing with bcrypt
+- Role-based authorization
+- Protected API routes
+
+---
+
+## 🧠 Roadmap
+
+- Mobile money payment integration (Airtel Money, TNM Mpamba)
+- Real-time chat via WebSockets
+- File uploads for CVs and ID verification
+- In-app and email notifications
+- AI-assisted job matching
+- Progressive Web App (PWA) support for offline/low-bandwidth use
