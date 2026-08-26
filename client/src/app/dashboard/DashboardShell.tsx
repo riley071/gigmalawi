@@ -14,8 +14,10 @@ import {
   LogOut,
   Plus,
   Search,
+  Users,
+  CreditCard,
 } from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode, useSyncExternalStore } from "react";
 
 type UserRole = "CLIENT" | "FREELANCER" | "ADMIN" | string;
 
@@ -42,6 +44,20 @@ export default function DashboardShell({
 }: DashboardShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const storedRole = useSyncExternalStore(
+    () => () => {},
+    () => {
+      if (role) return role;
+
+      try {
+        const storedUser = JSON.parse(localStorage.getItem("user") || "null");
+        return storedUser?.role || "";
+      } catch {
+        return "";
+      }
+    },
+    () => role || "",
+  );
 
   const navItems: NavItem[] = [
     {
@@ -59,6 +75,18 @@ export default function DashboardShell({
       label: "Post Job",
       href: "/jobs/new",
       icon: <Plus size={16} />,
+      clientOnly: true,
+    },
+    {
+      label: "Find Talent",
+      href: "/freelancers",
+      icon: <Users size={16} />,
+      clientOnly: true,
+    },
+    {
+      label: "Subscription",
+      href: "/subscription",
+      icon: <CreditCard size={16} />,
       clientOnly: true,
     },
     {
@@ -101,8 +129,8 @@ export default function DashboardShell({
   ];
 
   const filteredNav = navItems.filter((item) => {
-    if (item.clientOnly && role !== "CLIENT") return false;
-    if (item.freelancerOnly && role !== "FREELANCER") return false;
+    if (item.clientOnly && storedRole !== "CLIENT") return false;
+    if (item.freelancerOnly && storedRole !== "FREELANCER") return false;
     return true;
   });
 
@@ -113,7 +141,7 @@ export default function DashboardShell({
   };
 
   return (
-    <main
+    <div
       className="min-h-screen bg-[#f6f3ef]"
       style={{ fontFamily: "'Outfit', sans-serif" }}
     >
@@ -141,8 +169,8 @@ export default function DashboardShell({
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1600px] px-6 py-8 grid gap-6 lg:grid-cols-[260px_1fr]">
-        <aside className="rounded-[24px] border border-stone-200 bg-white p-4 h-fit sticky top-24">
+      <div className="mx-auto max-w-[1600px] px-4 py-5 sm:px-6 sm:py-8 grid gap-5 lg:grid-cols-[260px_1fr]">
+        <aside className="rounded-[20px] border border-stone-200 bg-white p-3 h-fit lg:sticky lg:top-24">
           <p className="px-3 pb-3 text-[11px] uppercase tracking-[0.16em] text-stone-400 font-semibold">
             Workspace
           </p>
@@ -157,7 +185,7 @@ export default function DashboardShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-[12px] px-3 py-3 text-[14px] transition ${
+                  className={`flex items-center gap-3 rounded-[10px] px-3 py-3 text-[14px] transition ${
                     active
                       ? "bg-red-700 text-white font-semibold"
                       : "text-stone-600 hover:bg-stone-50"
@@ -174,22 +202,24 @@ export default function DashboardShell({
         </aside>
 
         <section className="min-w-0">
-          <div className="mb-6">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-red-700 font-semibold mb-2">
-              Premium workspace
-            </p>
-            <h1
-              className="text-[clamp(28px,3vw,40px)] font-black tracking-[-1.2px] leading-[1.05] text-[#111110]"
-              style={{ fontFamily: "'Fraunces', serif" }}
-            >
-              {title}
-            </h1>
-            <p className="mt-2 text-[14.5px] text-stone-500">{subtitle}</p>
-          </div>
+          {title && (
+            <div className="mb-6">
+              <p className="text-[12px] uppercase tracking-[0.14em] text-red-700 font-semibold mb-2">
+                Premium workspace
+              </p>
+              <h1
+                className="text-[clamp(28px,3vw,40px)] font-black tracking-[-1.2px] leading-[1.05] text-[#111110]"
+                style={{ fontFamily: "'Fraunces', serif" }}
+              >
+                {title}
+              </h1>
+              <p className="mt-2 text-[14.5px] text-stone-500">{subtitle}</p>
+            </div>
+          )}
 
           {children}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

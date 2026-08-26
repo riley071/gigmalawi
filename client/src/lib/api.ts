@@ -1,4 +1,5 @@
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
 export const registerUser = async (userData: {
   fullName: string;
@@ -496,5 +497,39 @@ export const getPublicFreelancers = async (params?: {
     method: "GET",
   });
 
+  return response.json();
+};
+
+export const getSubscriptionPlans = async () => {
+  const response = await fetch(`${API_BASE_URL}/subscriptions/plans`);
+  return response.json();
+};
+
+export const getMySubscription = async (token: string) => {
+  const response = await fetch(`${API_BASE_URL}/subscriptions/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return response.json();
+};
+
+export const createSubscriptionCheckout = async (
+  token: string,
+  plan: string,
+) => {
+  const response = await fetch(`${API_BASE_URL}/subscriptions/checkout`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ plan }),
+  });
+  return response.json();
+};
+
+export const getAdminSubscriptions = async (token: string) => {
+  const response = await fetch(`${API_BASE_URL}/subscriptions/admin/all`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
   return response.json();
 };

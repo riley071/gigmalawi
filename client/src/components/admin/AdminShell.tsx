@@ -10,6 +10,8 @@ import {
   ScrollText,
   LogOut,
   ShieldCheck,
+  CreditCard,
+  BookOpen,
 } from "lucide-react";
 import { ReactNode } from "react";
 
@@ -52,6 +54,16 @@ export default function AdminShell({
       label: "Contracts",
       href: "/admin/contracts",
       icon: <ScrollText size={16} />,
+    },
+    {
+      label: "Subscriptions",
+      href: "/admin/subscriptions",
+      icon: <CreditCard size={16} />,
+    },
+    {
+      label: "Blog content",
+      href: "/admin/blog",
+      icon: <BookOpen size={16} />,
     },
   ];
 

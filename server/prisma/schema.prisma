@@ -53,6 +53,13 @@ enum VerificationStatus {
   REJECTED
 }
 
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
 model User {
   id                  String              @id @default(uuid())
   fullName            String
@@ -71,6 +78,25 @@ model User {
   freelancerContracts Contract[]          @relation("FreelancerContracts")
   sentMessages        Message[]           @relation("SentMessages")
   receivedMessages    Message[]           @relation("ReceivedMessages")
+  subscriptions       Subscription[]
+}
+
+model Subscription {
+  id                String             @id @default(uuid())
+  userId            String
+  plan              String
+  amount            Float
+  currency          String             @default("MWK")
+  status            SubscriptionStatus @default(PENDING)
+  provider          String             @default("PAYCHANGU")
+  providerReference String?            @unique
+  checkoutReference String?            @unique
+  startsAt          DateTime?
+  endsAt            DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model FreelancerProfile {

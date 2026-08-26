@@ -17,6 +17,7 @@ import {
   Mail,
   BadgeCheck,
   Clock,
+  Users,
 } from "lucide-react";
 
 type UserProfile = {
@@ -218,6 +219,12 @@ export default function DashboardPage() {
       href: "/my-jobs",
       label: "My jobs",
       icon: <FileText size={14} />,
+      primary: false,
+    },
+    {
+      href: "/freelancers",
+      label: "Find talent",
+      icon: <Users size={14} />,
       primary: false,
     },
     {

@@ -14,6 +14,7 @@ const freelancerProfileRoutes = require("./routes/freelancerProfileRoutes");
 const adminVerificationRoutes = require("./routes/adminVerificationRoutes");
 const adminManagementRoutes = require("./routes/adminManagementRoutes");
 const publicRoutes = require("./routes/publicRoutes");
+const subscriptionRoutes = require("./routes/subscriptionRoutes");
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use("/api/freelancer-profile", freelancerProfileRoutes);
 app.use("/api/admin", adminVerificationRoutes);
 app.use("/api/admin", adminManagementRoutes);
 app.use("/api/public", publicRoutes);
+app.use("/api/subscriptions", subscriptionRoutes);
 
 const PORT = process.env.PORT || 5000;
 
