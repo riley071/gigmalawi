@@ -79,6 +79,8 @@ model User {
   sentMessages        Message[]           @relation("SentMessages")
   receivedMessages    Message[]           @relation("ReceivedMessages")
   subscriptions       Subscription[]
+  providerReviews     Review[]            @relation("ProviderReviews")
+  clientReviews       Review[]            @relation("ClientReviews")
 }
 
 model Subscription {
@@ -118,11 +120,16 @@ model FreelancerProfile {
   verificationNotes       String?
   verificationSubmittedAt DateTime?
   verifiedAt              DateTime?
+  startingPrice           Float?
+  serviceArea             String?
+  onlineWork              Boolean            @default(false)
+  inPersonWork            Boolean            @default(false)
 
-  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  education      Education[]
-  certifications Certification[]
-  portfolios     Portfolio[]
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  education         Education[]
+  certifications    Certification[]
+  portfolios        Portfolio[]
+  providerServices  ProviderService[]
 }
 
 model ClientProfile {
@@ -148,6 +155,9 @@ model Job {
   status          JobStatus @default(OPEN)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+  location        String?
+  serviceType     ServiceType?
+  timeframe       String?
 
   client    User       @relation(fields: [clientId], references: [id], onDelete: Cascade)
   proposals Proposal[]
@@ -186,6 +196,7 @@ model Contract {
   freelancer User     @relation("FreelancerContracts", fields: [freelancerId], references: [id], onDelete: Cascade)
   job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
   proposal   Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  review     Review?
 }
 
 model Message {
@@ -235,4 +246,80 @@ model Certification {
   createdAt           DateTime @default(now())
 
   freelancerProfile FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+}
+
+// Service Marketplace Models
+enum ServiceType {
+  ONLINE
+  IN_PERSON
+  BOTH
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  icon        String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  services Service[]
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  categoryId  String
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category          Category            @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  providerServices  ProviderService[]
+
+  @@unique([categoryId, name])
+}
+
+model Location {
+  id   String @id @default(uuid())
+  name String @unique
+
+  providerServices ProviderService[]
+}
+
+model ProviderService {
+  id          String   @id @default(uuid())
+  profileId   String
+  serviceId   String
+  categoryId  String
+  pricing     Float
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  profile      FreelancerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  service      Service           @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  reviews      Review[]
+  location     Location?         @relation(fields: [locationId], references: [id])
+  locationId   String?
+
+  @@unique([profileId, serviceId])
+}
+
+model Review {
+  id                  String   @id @default(uuid())
+  contractId          String   @unique
+  providerServiceId   String?
+  providerId          String
+  clientId            String
+  rating              Int
+  comment             String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  contract        Contract         @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  providerService ProviderService? @relation(fields: [providerServiceId], references: [id])
+  provider        User             @relation("ProviderReviews", fields: [providerId], references: [id], onDelete: Cascade)
+  client          User             @relation("ClientReviews", fields: [clientId], references: [id], onDelete: Cascade)
 }

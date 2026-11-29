@@ -15,6 +15,11 @@ const adminVerificationRoutes = require("./routes/adminVerificationRoutes");
 const adminManagementRoutes = require("./routes/adminManagementRoutes");
 const publicRoutes = require("./routes/publicRoutes");
 const subscriptionRoutes = require("./routes/subscriptionRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const serviceRoutes = require("./routes/serviceRoutes");
+const locationRoutes = require("./routes/locationRoutes");
+const providerServiceRoutes = require("./routes/providerServiceRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
 
 const app = express();
 
@@ -36,6 +41,11 @@ app.use("/api/admin", adminVerificationRoutes);
 app.use("/api/admin", adminManagementRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/subscriptions", subscriptionRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/services", serviceRoutes);
+app.use("/api/locations", locationRoutes);
+app.use("/api/provider-services", providerServiceRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 const PORT = process.env.PORT || 5000;
 

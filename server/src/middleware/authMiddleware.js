@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const protect = (req, res, next) => {
+const authenticate = (req, res, next) => {
   let token;
 
   if (
@@ -25,4 +25,23 @@ const protect = (req, res, next) => {
   }
 };
 
-module.exports = protect;
+const authorize = (allowedRoles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
+
+    if (!allowedRoles.includes(req.user.role)) {
+      return res
+        .status(403)
+        .json({ message: "Not authorized for this action" });
+    }
+
+    next();
+  };
+};
+
+// Export both named exports and default for backward compatibility
+module.exports = authenticate;
+module.exports.authenticate = authenticate;
+module.exports.authorize = authorize;
